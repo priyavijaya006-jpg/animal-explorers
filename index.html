@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Animal World | Explore Wildlife</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav class="navbar">
+
+    <div class="logo">🐾 Animal World</div>
+
+    <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#explore">Explore</a>
+        <a href="#sounds">Sounds</a>
+        <a href="#quiz">Quiz</a>
+        <a href="#facts">Facts</a>
+    </div>
+
+    <select id="themeSelect" aria-label="Choose theme">
+        <option value="jungle">🌿 Jungle</option>
+        <option value="ocean">🌊 Ocean</option>
+        <option value="sunset">🌅 Sunset</option>
+        <option value="light">☀️ Light</option>
+    </select>
+
+</nav>
+
+
+<!-- HOME SECTION -->
+
+<section id="home" class="hero">
+
+    <div class="hero-content">
+
+        <span class="tag">WELCOME TO WILDLIFE EXPLORER</span>
+
+        <h1>
+            Discover The <br>
+            <span>Wild World</span>
+        </h1>
+
+        <p>
+            Explore amazing animals, discover their secrets,
+            listen to nature and learn something new every day.
+        </p>
+
+        <a href="#explore" class="main-btn">
+            Explore Animals →
+        </a>
+
+    </div>
+
+    <div class="hero-animal">
+        🦁
+    </div>
+
+</section>
+
+
+<!-- STATISTICS -->
+
+<section class="statistics">
+
+    <div class="stat-box">
+        <h2>12+</h2>
+        <p>Animals to Explore</p>
+    </div>
+
+    <div class="stat-box">
+        <h2>6</h2>
+        <p>Animal Categories</p>
+    </div>
+
+    <div class="stat-box">
+        <h2>10</h2>
+        <p>Quiz Questions</p>
+    </div>
+
+    <div class="stat-box">
+        <h2>∞</h2>
+        <p>Discoveries</p>
+    </div>
+
+</section>
+
+
+<!-- ANIMAL EXPLORER -->
+
+<section id="explore" class="section">
+
+    <div class="section-heading">
+
+        <span>DISCOVER NATURE</span>
+
+        <h2>Explore Animal Kingdom</h2>
+
+        <p>
+            Find your favourite animals and learn interesting facts.
+        </p>
+
+    </div>
+
+
+    <input
+        type="search"
+        id="searchInput"
+        placeholder="🔍 Search animal name..."
+        aria-label="Search animals"
+    >
+
+
+    <div class="filters">
+
+        <button class="filter active" data-category="All">All</button>
+
+        <button class="filter" data-category="Wild">🦁 Wild</button>
+
+        <button class="filter" data-category="Domestic">🐶 Domestic</button>
+
+        <button class="filter" data-category="Bird">🦜 Birds</button>
+
+        <button class="filter" data-category="Sea">🐬 Sea</button>
+
+        <button class="filter" data-category="Reptile">🐍 Reptiles</button>
+
+        <button class="filter" data-category="Insect">🦋 Insects</button>
+
+    </div>
+
+
+    <div id="animalContainer" class="animal-grid"></div>
+
+</section>
+
+
+<!-- ANIMAL DETAILS POPUP -->
+
+<div id="animalModal" class="modal" role="dialog"
+     aria-modal="true" aria-labelledby="modalName">
+
+    <div class="modal-content">
+
+        <button class="close-btn" id="closeModal"
+                aria-label="Close">×</button>
+
+        <div id="modalDetails"></div>
+
+    </div>
+
+</div>
+
+
+<!-- SOUND LIBRARY -->
+
+<section id="sounds" class="section sound-section">
+
+    <div class="section-heading">
+
+        <span>LISTEN TO NATURE</span>
+
+        <h2>🔊 Animal Sound Library</h2>
+
+        <p>
+            Explore the sounds associated with different animals.
+        </p>
+
+    </div>
+
+    <div id="soundContainer" class="sound-grid"></div>
+
+    <p class="sound-note">
+        Note: The demo sound buttons use browser-generated voice.
+        These are sound imitations, not real animal recordings.
+    </p>
+
+</section>
+
+
+<!-- RANDOM ANIMAL -->
+
+<section class="random-section">
+
+    <h2>🎲 Feeling Curious?</h2>
+
+    <p>Discover a random animal and learn something new!</p>
+
+    <button id="randomBtn" class="main-btn">
+        Discover Random Animal
+    </button>
+
+    <div id="randomResult"></div>
+
+</section>
+
+
+<!-- COMPARISON -->
+
+<section class="section comparison">
+
+    <div class="section-heading">
+
+        <span>LEARN AND COMPARE</span>
+
+        <h2>Animal Comparison</h2>
+
+        <p>Compare two different animals.</p>
+
+    </div>
+
+    <div class="compare-box">
+
+        <select id="animalOne" aria-label="First animal"></select>
+
+        <span>VS</span>
+
+        <select id="animalTwo" aria-label="Second animal"></select>
+
+        <button id="compareBtn" class="main-btn">
+            Compare Animals
+        </button>
+
+    </div>
+
+    <div id="compareResult"></div>
+
+</section>
+
+
+<!-- QUIZ -->
+
+<section id="quiz" class="section quiz-section">
+
+    <div class="section-heading">
+
+        <span>TEST YOUR KNOWLEDGE</span>
+
+        <h2>🎮 Animal Knowledge Quiz</h2>
+
+        <p>Let's see how much you know about animals!</p>
+
+    </div>
+
+    <div class="quiz-box">
+
+        <h3 id="questionNumber">Question 1 / 10</h3>
+
+        <h2 id="question">Loading question...</h2>
+
+        <div id="options"></div>
+
+        <p id="quizFeedback" aria-live="polite"></p>
+
+        <button id="nextBtn" class="main-btn" disabled>
+            Next Question →
+        </button>
+
+        <h3 id="score"></h3>
+
+    </div>
+
+</section>
+
+
+<!-- DAILY FACTS -->
+
+<section id="facts" class="section facts-section">
+
+    <div class="section-heading">
+
+        <span>AMAZING DISCOVERIES</span>
+
+        <h2>🌍 Did You Know?</h2>
+
+    </div>
+
+    <div class="fact-card">
+
+        <div class="fact-icon">🐘</div>
+
+        <h2 id="factTitle">Amazing Animal Facts</h2>
+
+        <p id="factText"></p>
+
+        <button id="newFactBtn" class="main-btn">
+            Another Fact →
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- FAVOURITES -->
+
+<section class="section">
+
+    <div class="section-heading">
+
+        <span>YOUR COLLECTION</span>
+
+        <h2>❤️ Favourite Animals</h2>
+
+        <p>Your saved animals appear here.</p>
+
+    </div>
+
+    <div id="favoriteContainer" class="animal-grid"></div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h2>🐾 ANIMAL WORLD</h2>
+
+    <p>Explore the beauty of wildlife. Learn to protect nature.</p>
+
+    <p class="copyright">
+        © 2026 Animal World | Frontend Mini Project
+    </p>
+
+</footer>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
